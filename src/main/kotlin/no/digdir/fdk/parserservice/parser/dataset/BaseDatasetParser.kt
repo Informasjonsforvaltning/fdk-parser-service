@@ -32,6 +32,7 @@ import no.digdir.fdk.parserservice.parser.DatasetParserStrategy
 import no.digdir.fdk.parserservice.vocabulary.ADMS
 import no.digdir.fdk.parserservice.vocabulary.DCATAP
 import no.digdir.fdk.parserservice.vocabulary.EUAT
+import no.digdir.fdk.parserservice.vocabulary.PROV
 import org.apache.jena.rdf.model.Resource
 import org.apache.jena.sparql.vocabulary.FOAF
 import org.apache.jena.vocabulary.DCAT
@@ -130,6 +131,9 @@ abstract class BaseDatasetParser : DatasetParserStrategy {
         setAccrualPeriodicity(datasetResource.extractReferenceDataCode(DCTerms.accrualPeriodicity, DC_11.identifier, SKOS.prefLabel))
         setDctType(datasetResource.extractListOfReferenceDataCodes(DCTerms.type, DC_11.identifier, listOf("/", "#"), SKOS.prefLabel))
         setProvenance(datasetResource.extractReferenceDataCode(DCTerms.provenance, EUAT.authorityCode, SKOS.prefLabel))
+        setWasGeneratedBy(
+            datasetResource.extractListOfReferenceDataCodes(PROV.wasGeneratedBy, DC_11.identifier, listOf("#"), SKOS.prefLabel),
+        )
         setSpatial(datasetResource.extractListOfReferenceDataCodes(DCTerms.spatial, DCTerms.identifier, DCTerms.title))
         setConformsTo(datasetResource.extractListOfStandards())
         setSubject(datasetResource.extractListOfSubjects())

@@ -59,6 +59,7 @@ object DatasetMerger {
             .setSubject(datasets.firstNotNullOfOrNull { it.subject })
             .setSpatial(datasets.firstNotNullOfOrNull { it.spatial })
             .setProvenance(datasets.firstNotNullOfOrNull { it.provenance })
+            .setWasGeneratedBy(datasets.firstNotNullOfOrNull { it.wasGeneratedBy })
             .setAccrualPeriodicity(datasets.firstNotNullOfOrNull { it.accrualPeriodicity })
             .setLegalBasisForAccess(datasets.firstNotNullOfOrNull { it.legalBasisForAccess })
             .setLegalBasisForProcessing(datasets.firstNotNullOfOrNull { it.legalBasisForProcessing })

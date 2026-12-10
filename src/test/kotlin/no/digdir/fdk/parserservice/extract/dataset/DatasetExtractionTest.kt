@@ -529,6 +529,56 @@ class DatasetExtractionTest {
         }
 
         @Test
+        fun extractWasGeneratedBy() {
+            val turtle =
+                """
+                @prefix dct:   <http://purl.org/dc/terms/> .
+                @prefix dcat:  <http://www.w3.org/ns/dcat#> .
+                @prefix foaf:  <http://xmlns.com/foaf/0.1/> .
+                @prefix skos:  <http://www.w3.org/2004/02/skos/core#> .
+                @prefix prov:  <http://www.w3.org/ns/prov#> .
+
+                <http://test.fellesdatakatalog.digdir.no/datasets/a1c680ca-62d7-34d5-aa4c-d39b5db033ae>
+                    a                  dcat:CatalogRecord ;
+                    dct:identifier     "a1c680ca-62d7-34d5-aa4c-d39b5db033ae" ;
+                    foaf:primaryTopic  <https://testdirektoratet.no/model/dataset/0> .
+
+                <https://testdirektoratet.no/model/dataset/0>
+                    a                    dcat:Dataset ;
+                    prov:wasGeneratedBy  <https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user> ,
+                                         <https://data.norge.no/vocabulary/provenance-activity-type#ai-creation> .
+
+                <https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user>
+                    dct:identifier  "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user" ;
+                    skos:prefLabel  "innhenting fra brukeren"@nb , "innhenting frå brukaren"@nn , "collecting from the user"@en .
+                """.trimIndent()
+
+            val expected =
+                setOf(
+                    ReferenceDataCode().apply {
+                        uri = "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"
+                        code = "collecting-from-user"
+                        prefLabel =
+                            LocalizedStrings().apply {
+                                nb = "innhenting fra brukeren"
+                                nn = "innhenting frå brukaren"
+                                en = "collecting from the user"
+                            }
+                    },
+                    ReferenceDataCode().apply {
+                        uri = "https://data.norge.no/vocabulary/provenance-activity-type#ai-creation"
+                        code = "ai-creation"
+                    },
+                )
+
+            val m = ModelFactory.createDefaultModel()
+            m.read(StringReader(turtle), null, "TURTLE")
+            val result = parser.parse(m, datasetIRI, fdkId)
+
+            assertEquals(expected, result.wasGeneratedBy?.toSet())
+        }
+
+        @Test
         fun extractsDatasetIgnoresSkolemizedURIs() {
             val turtle =
                 """

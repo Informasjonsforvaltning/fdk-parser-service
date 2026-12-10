@@ -211,6 +211,7 @@ class DatasetHandlerTest {
               "subject": null,
               "spatial": null,
               "provenance": null,
+              "wasGeneratedBy": null,
               "accrualPeriodicity": null,
               "applicableLegislation": null,
               "legalBasisForRestriction": null,
