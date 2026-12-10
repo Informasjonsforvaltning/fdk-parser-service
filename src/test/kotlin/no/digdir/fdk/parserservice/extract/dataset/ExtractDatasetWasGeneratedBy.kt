@@ -38,6 +38,7 @@ class ExtractDatasetWasGeneratedBy {
         setOf(
             ReferenceDataCode().apply {
                 uri = "https://data.norge.no/vocabulary/provenance-activity-type#collecting-from-user"
+                code = "collecting-from-user"
                 prefLabel = userCollection
             },
             ReferenceDataCode().apply {

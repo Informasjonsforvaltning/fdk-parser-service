@@ -33,7 +33,7 @@ private fun Resource.buildActivity(): ReferenceDataCode? {
         ReferenceDataCode
             .newBuilder()
             .setUri(uri)
-            .setCode(null)
+            .setCode(uri?.split("/", "#")?.lastOrNull()?.takeIf { it.isNotBlank() && it != uri })
             .setPrefLabel(label)
             .build()
     }
