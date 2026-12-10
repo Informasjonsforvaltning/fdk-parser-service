@@ -7,6 +7,7 @@ import no.digdir.fdk.parserservice.extract.containsTriple
 import no.digdir.fdk.parserservice.extract.dataset.extractInSeries
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfDatasetsInSeries
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfDistributionsV3
+import no.digdir.fdk.parserservice.extract.dataset.extractProvenanceActivityTypes
 import no.digdir.fdk.parserservice.extract.extractListOfReferenceDataCodes
 import no.digdir.fdk.parserservice.extract.extractStringValue
 import no.digdir.fdk.parserservice.extract.fdk.addFdkData
@@ -87,6 +88,7 @@ class HvdDcatApNoParser : BaseDatasetParser() {
 
         builder.addCommonDatasetValues(datasetResource)
         builder.addCommonV3DatasetValues(datasetResource)
+        builder.setWasGeneratedBy(datasetResource.extractProvenanceActivityTypes())
 
         builder.setHvdCategory(datasetResource.extractListOfReferenceDataCodes(DCATAP.hvdCategory, DC_11.identifier, SKOS.prefLabel))
 

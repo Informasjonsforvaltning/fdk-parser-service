@@ -3,6 +3,7 @@ package no.digdir.fdk.parserservice.parser.dataset
 import no.digdir.fdk.model.dataset.Dataset
 import no.digdir.fdk.parserservice.extract.containsPredicate
 import no.digdir.fdk.parserservice.extract.containsTriple
+import no.digdir.fdk.parserservice.extract.dataset.extractListOfActivities
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfMobilityDistributions
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfMobilitySampleData
 import no.digdir.fdk.parserservice.extract.extractListOfReferenceDataCodes
@@ -105,6 +106,7 @@ class MobilityDcatApV3Parser : BaseDatasetParser() {
 
         builder.addCommonDatasetValues(datasetResource)
         builder.addCommonV3DatasetValues(datasetResource)
+        builder.setWasGeneratedBy(datasetResource.extractListOfActivities())
 
         builder.setMobilityTheme(datasetResource.extractListOfReferenceDataCodes(MobilityDCAT.mobilityTheme, "/", SKOS.prefLabel))
 
