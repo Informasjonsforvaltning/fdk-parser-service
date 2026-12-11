@@ -4,6 +4,7 @@ import no.digdir.fdk.model.dataset.Dataset
 import no.digdir.fdk.model.dataset.DatasetType
 import no.digdir.fdk.parserservice.extract.containsTriple
 import no.digdir.fdk.parserservice.extract.dataset.extractInSeries
+import no.digdir.fdk.parserservice.extract.dataset.extractListOfActivities
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfDatasetsInSeries
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfDistributionsV2
 import no.digdir.fdk.parserservice.extract.dataset.extractListOfLegalBasisV2
@@ -111,6 +112,7 @@ class DcatApNoV2Parser : BaseDatasetParser() {
         }
 
         builder.addCommonDatasetValues(datasetResource)
+        builder.setWasGeneratedBy(datasetResource.extractListOfActivities())
 
         builder.setTemporal(datasetResource.extractListOfTemporal(DCTerms.temporal, DCAT.startDate, DCAT.endDate))
         builder.setDistribution(datasetResource.extractListOfDistributionsV2(DCAT.distribution))

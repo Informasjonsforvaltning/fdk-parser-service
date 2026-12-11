@@ -304,6 +304,18 @@
       "doc": "Provenance for the dataset"
     },
     {
+      "name": "wasGeneratedBy",
+      "type": [
+        "null",
+        {
+          "type": "array",
+          "items": "no.digdir.fdk.model.ReferenceDataCode"
+        }
+      ],
+      "default": null,
+      "doc": "Activities that generated the dataset, from prov:wasGeneratedBy"
+    },
+    {
       "name": "accrualPeriodicity",
       "type": [
         "null",
