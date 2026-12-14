@@ -5,7 +5,7 @@ This service is responsible for publishing RDF parse events. The service consume
 ## Requirements
 
 - maven
-- java 21
+- java 25
 - docker
 - docker-compose
 
